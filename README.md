@@ -1,30 +1,52 @@
-# Hacker Chat App
+# HackerChat — Real-Time Browser Chat
 
-To create a hacker chat app using Socket.io and Express, you can follow these general steps:
+A small browser chat application built with Express and Socket.IO. The server serves the static client files and relays chat events between connected browser sessions.
 
-# 1.Set up your development environment: Install Node.js and npm, create a new project directory, and initialize a new npm package.
+## Features in the current source
 
-# 2.Install necessary packages: You will need to install the following packages using npm:
+- Browser-based chat UI
+- New user join event
+- Connected-user notifications
+- Broadcast of the in-memory user list
+- Message broadcasting to other connected clients
+- Disconnect notifications
 
-      ## express
-      ## socket.io
-# 3.Create an Express server: Use Express to create an HTTP server that serves your static files and listens for incoming Socket.io connections.
+## Stack
 
-# 4.Set up Socket.io: Initialize Socket.io on your server and listen for incoming connections.
+- Node.js
+- Express 4
+- Socket.IO 4
+- HTML, CSS and JavaScript
 
-# 4.Add Socket.io event handlers: Define Socket.io event handlers for the following events:
+## Run locally
 
-     ## "connection": Triggered when a new client connects to the server.
-     ## "disconnect": Triggered when a client disconnects from the server.
-     ## "chat message": Triggered when a client sends a chat message.
-# 6.Add client-side code: Create a HTML/CSS/JavaScript interface for your chat app, and include the Socket.io client-side library.
+```bash
+git clone https://github.com/PRIYANSHUSINGH2003/RealChatApp.git
+cd RealChatApp
+npm install
+npm run dev
+```
 
-# 7.Implement chat functionality: Add JavaScript code to handle user input and send chat messages to the server. Use Socket.io to broadcast messages to all connected clients.
+Open [http://localhost:3000](http://localhost:3000) (or the port printed by the server).
 
-Here's some sample code to get you started
+To run without auto-restart:
 
-![image](https://user-images.githubusercontent.com/102310770/221556664-1dba71f9-ae9c-4f97-a725-e284ea200a87.png)
-![image](https://user-images.githubusercontent.com/102310770/221556905-038f8198-a82a-4a6f-b6ec-03f3792815c9.png)
+```bash
+npm run serve
+```
 
+## Event flow
 
-DEMO Website :- https://chatapp-lctw.onrender.com/
+- Client emits `new-user-joined` with a display name.
+- Server stores the name in an in-memory map keyed by Socket.IO socket ID.
+- Server broadcasts `user-connected` and the current `user-list`.
+- Client emits `message`; the server broadcasts it to other connected clients.
+- On disconnect, the server emits `user-disconnected` and refreshes the user list.
+
+## Current limitations
+
+The current server stores users in memory only. Messages are not persisted, and the source does not implement account authentication, private rooms or message authorization. Treat this as a real-time learning project, not a production messaging service.
+
+## Demo
+
+The original README listed [chatapp-lctw.onrender.com](https://chatapp-lctw.onrender.com/); verify that the deployment is still active before sharing it.
